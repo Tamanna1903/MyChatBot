@@ -4,11 +4,14 @@ import { LoginStyles } from '../styles/LoginStyles';
 import { theme } from '../styles/theme';
 import { Ionicons } from "@expo/vector-icons";
 import { useState } from "react";
+import useGoogleLogin from "../hooks/useGoogleLogin";
 const styles = LoginStyles(theme);
 
 
 export default function LoginScreen({navigation}:any){
+    const{request,promptAsync}=useGoogleLogin();
     const { email, setEmail, password, setPassword, handleLogin} = useNomLogin();
+    
     const[showPassword,setShowPassword]=useState(false);
     return (
   <View style={styles.container}>
@@ -92,7 +95,7 @@ export default function LoginScreen({navigation}:any){
 
       {/* Social buttons */}
       <View style={styles.socialGrid}>
-        <TouchableOpacity style={styles.btnOutline}>
+        <TouchableOpacity style={styles.btnOutline} onPress={()=>promptAsync()}>
           <Ionicons name="logo-google" size={16} color={theme.text.muted} />
           <Text style={styles.btnOutlineText}>Google</Text>
         </TouchableOpacity>

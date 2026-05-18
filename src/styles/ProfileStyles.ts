@@ -8,6 +8,13 @@ export const ProfileStyles=(theme:any)=>StyleSheet.create({
     alignItems: 'center', gap: 6,
     borderBottomWidth: 0.5, borderBottomColor: theme.border,
   },
+  headerAvatar: {
+    width: 72, height: 72, borderRadius: 36,
+    backgroundColor: theme.bg.primary,
+    borderWidth: 2, borderColor: theme.blue,
+    alignItems: 'center', justifyContent: 'center',
+    marginBottom: 4,
+  },
   avatar: {
     width: 72, height: 72, borderRadius: 36,
     backgroundColor: theme.bg.primary,
@@ -23,6 +30,13 @@ export const ProfileStyles=(theme:any)=>StyleSheet.create({
     textTransform: 'uppercase', letterSpacing: 0.5,
     marginTop: 8, marginBottom: 2,
   },
+  settingItem: {
+    backgroundColor: theme.bg.secondary,
+    borderWidth: 0.5, borderColor: theme.border,
+    borderRadius: 10, padding: 12,
+    flexDirection: 'row', alignItems: 'center', gap: 10,
+  },
+  settingText: { fontSize: 13, color: theme.text.secondary },
   listItem: {
     backgroundColor: theme.bg.secondary,
     borderWidth: 0.5, borderColor: theme.border,
@@ -40,6 +54,13 @@ export const ProfileStyles=(theme:any)=>StyleSheet.create({
     borderRadius: 10, paddingHorizontal: 8, paddingVertical: 2,
   },
   badgeText: { fontSize: 11, color: theme.accent },
+  logoutButton: {
+    backgroundColor: '#1a0a0a',
+    borderWidth: 0.5, borderColor: '#3d1515',
+    borderRadius: 10, padding: 12,
+    flexDirection: 'row', alignItems: 'center', gap: 10,
+    marginTop: 12,
+  },
   logoutItem: {
     backgroundColor: '#1a0a0a',
     borderWidth: 0.5, borderColor: '#3d1515',

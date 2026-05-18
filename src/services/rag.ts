@@ -301,8 +301,15 @@ export function getRecipeNames(uid: string): string[] {
   return Array.from(names).sort();
 }
 
-export function getChatHistory(_uid: string): ChatMessage[] {
-  return [];
+export function getChatHistory(uid: string): ChatMessage[] {
+  return db.getAllSync<ChatMessage>(
+    `SELECT id, role, content, created_at 
+     FROM chat_messages WHERE uid = ? 
+     ORDER BY created_at ASC`,
+    [uid]
+  );
 }
 
-export function clearChatHistory(_uid: string): void {}
+export function clearChatHistory(uid: string): void {
+  db.runSync('DELETE FROM chat_messages WHERE uid = ?', [uid]);
+}

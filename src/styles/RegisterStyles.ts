@@ -1,0 +1,52 @@
+import { StyleSheet } from "react-native";
+
+export const RegisterStyles=(theme:any)=>StyleSheet.create({
+container: { flex: 1, backgroundColor: theme.bg.primary },
+  top: { alignItems: 'center', paddingTop:40, paddingBottom: 20, gap: 10 },
+  avatarRing: {
+    width: 64, height: 64, borderRadius: 32,
+    backgroundColor: theme.bg.secondary,
+    borderWidth: 2, borderColor: theme.blue,
+    alignItems: 'center', justifyContent: 'center',
+  },
+  title: { fontSize: 18, fontWeight: '500', color: theme.text.primary, textAlign: 'center' },
+  titleAccent: { color: theme.accent },
+  body: { flex: 1, paddingHorizontal: 24, gap: 12 },
+  fieldLabel: { fontSize: 11, color: theme.text.hint, marginBottom: 4 },
+  inputField: {
+    backgroundColor: theme.bg.secondary,
+    borderWidth: 1, borderColor: theme.border,
+    borderRadius: 10, padding: 12,
+    flexDirection: 'row', alignItems: 'center', gap: 8,
+  },
+  inputText: { flex: 1, fontSize: 13, color: theme.text.muted },
+  rowBetween: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  rememberRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  checkbox: {
+    width: 14, height: 14, borderRadius: 3,
+    borderWidth: 1, borderColor: theme.border,
+    backgroundColor: theme.bg.secondary,
+  },
+  rememberText: { fontSize: 11, color: theme.text.hint },
+  forgotText: { fontSize: 11, color: theme.accent },
+  btnPrimary: {
+    backgroundColor: theme.blue,
+    borderRadius: 12, padding: 14,
+    alignItems: 'center',
+  },
+  btnPrimaryText: { color: '#fff', fontSize: 14, fontWeight: '500' },
+  signupRow: { textAlign: 'center', fontSize: 11, color: theme.text.hint },
+  signupLink: { color: theme.accent },
+  dividerRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginVertical: 4 },
+  dividerLine: { flex: 1, height: 0.5, backgroundColor: theme.border },
+  dividerText: { fontSize: 11, color: theme.text.hint },
+  socialGrid: { flexDirection: 'row', gap: 10 },
+  btnOutline: {
+    flex: 1, flexDirection: 'row', alignItems: 'center',
+    justifyContent: 'center', gap: 8,
+    backgroundColor: 'transparent',
+    borderWidth: 1, borderColor: theme.border,
+    borderRadius: 12, padding: 11,
+  },
+  btnOutlineText: { fontSize: 13, color: theme.text.muted },
+})

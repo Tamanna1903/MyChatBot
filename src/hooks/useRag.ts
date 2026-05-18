@@ -50,27 +50,25 @@ export function useRAG(): UseRAGReturn {
       setError(null);
 
       try {
-        await ensureRecipesIngested(
-          uid!,
-          (current: number, total: number) => {
-            setIngestProgress({ current, total });
-          }
-        );
-      } catch (e) {
-        setError(`Failed to load recipes: ${String(e)}`);
-      } finally {
-        setIngesting(false);
-        setIngestProgress(null);
-      }
+      await ensureRecipesIngested(uid!, (current: number, total: number) => {
+        setIngestProgress({ current, total });
+      });
+    } catch (e) {
+      setError(`Failed to load recipes: ${String(e)}`);
+    } finally {
+      setIngesting(false);
+      setIngestProgress(null);
+    }
 
-      setMessages(getChatHistory(uid!));
-      setDocuments(getUserDocuments(uid!));
+    // Load persisted chat history from SQLite
+    setMessages(getChatHistory(uid!));
+    setDocuments(getUserDocuments(uid!));
     }
 
     init();
   }, [uid]);
 
-  const send = useCallback(
+ const send = useCallback(
   async (text: string) => {
     if (!uid || !text.trim() || sending) return;
 
@@ -87,22 +85,13 @@ export function useRAG(): UseRAGReturn {
     setMessages((prev) => [...prev, optimistic]);
 
     try {
-      const reply = await sendMessage(uid, text.trim());
-      console.log('=== REPLY ===', reply);
-
-      // Add assistant reply to state directly — no DB read since history is disabled
-      const assistantMsg: ChatMessage = {
-        id: Date.now() + 1,
-        role: 'assistant',
-        content: reply,
-        created_at: Math.floor(Date.now() / 1000),
-      };
-      setMessages((prev) => [...prev, assistantMsg]);
+      await sendMessage(uid, text.trim());
+      // Reload from DB — gets accurate ids, timestamps and both messages
+      setMessages(getChatHistory(uid));
     } catch (e) {
-      console.log('=== SEND ERROR ===', String(e));
+      console.log('Send error:', String(e));
       setError(String(e));
-      // Remove optimistic message on failure
-      setMessages((prev) => prev.filter((m) => m.id !== optimistic.id));
+      setMessages(getChatHistory(uid));
     } finally {
       setSending(false);
     }
@@ -127,6 +116,7 @@ export function useRAG(): UseRAGReturn {
 
   const clearError = useCallback(() => setError(null), []);
 
+  
   return {
     messages,
     sending,
