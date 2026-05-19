@@ -1,6 +1,7 @@
 import {
   View, Text, TextInput, TouchableOpacity,
-  FlatList, StyleSheet, ActivityIndicator, KeyboardAvoidingView, Platform
+  FlatList, StyleSheet, ActivityIndicator, KeyboardAvoidingView, Platform,
+  ScrollView
 } from 'react-native';
 import { useState } from 'react';
 import { useRAG } from '../hooks/useRag';
@@ -76,17 +77,20 @@ return (
 
     {/* Quick suggestions */}
     {messages.length === 0 && !ingesting && (
-      <View style={styles.suggestionsRow}>
+      <ScrollView  horizontal
+    showsHorizontalScrollIndicator={false}
+    contentContainerStyle={styles.suggestionsContainer}
+    style={styles.suggestionsRow}>
         {['🍝 How to make Basic Pasta?', '🍛 How to make Thai Green Curry?', '🥚 Omelette?'].map((s) => (
           <TouchableOpacity
             key={s}
             style={styles.suggestionChip}
-            onPress={() => send(s.replace(/^.+\s/, ''))}
+            onPress={() => send(s)}
           >
             <Text style={styles.suggestionText}>{s}</Text>
           </TouchableOpacity>
         ))}
-      </View>
+      </ScrollView>
     )}
 
     {/* Input row */}

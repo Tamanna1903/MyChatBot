@@ -14,6 +14,8 @@ import RegisterScreen from '../screens/RegisterScreen';
 import SplashScreen from '../screens/SplashScreen';
 import useFirestore from '../hooks/useFirestore';
 
+import HistoryScreen from '../screens/HistoryScreen';
+
 const Drawer = createDrawerNavigator();
 const Stack = createNativeStackNavigator();
 
@@ -31,7 +33,7 @@ function DrawerTabs() {
         },
         headerTintColor: theme.text.secondary,
         headerTitleStyle: {
-          fontSize: 15,
+          fontSize: 25,
           fontWeight: '500',
           color: theme.text.secondary,
         },
@@ -94,6 +96,15 @@ function DrawerTabs() {
           headerTitle: 'Profile',
         }}
       />
+      <Drawer.Screen
+      name="History"
+      component={HistoryScreen}
+      options={{
+      drawerIcon: ({ color, size }) => (
+      <Ionicons name="time-outline" size={size} color={color} />
+    ),
+    headerTitle: 'Chat History',
+  }}/>
     </Drawer.Navigator>
   );
 }
@@ -159,6 +170,25 @@ function CustomDrawerContent(props: any) {
           props.state.index === 1 && drawerStyles.navLabelActive,
         ]}>
           Profile
+        </Text>
+      </TouchableOpacity>
+        <TouchableOpacity
+        style={[
+          drawerStyles.navItem,
+          props.state.index === 1 && drawerStyles.navItemActive,
+        ]}
+        onPress={() => props.navigation.navigate('History')}
+      >
+        <Ionicons
+          name="chatbubble-ellipses-outline"
+          size={18}
+          color={props.state.index === 1 ? theme.accent : theme.text.hint}
+        />
+        <Text style={[
+          drawerStyles.navLabel,
+          props.state.index === 1 && drawerStyles.navLabelActive,
+        ]}>
+          Chat History
         </Text>
       </TouchableOpacity>
 

@@ -65,7 +65,8 @@ function chunkRecipes(text: string): string[] {
 
   // Match numbered recipe headings — allow optional spaces after number
   // e.g. "1. Chilli con Carne" or "1 . Chilli" or "11 . Carbonara"
-  const blocks = text.split(/\n(?=\d{1,2}\s*[\.\)]\s+[A-Z])/);
+  const normalised = text.replace(/  +/g, ' ').replace(/\n{3,}/g, '\n\n');
+const blocks = normalised.split(/\n(?=\d{1,2}\s*[\.\)]\s[A-Z])/);
 
   console.log('=== BLOCKS FOUND ===', blocks.length);
 
@@ -144,6 +145,7 @@ export async function ingestDocument(
   onProgress?: (current: number, total: number) => void
 ): Promise<void> {
   const cleanedContent = cleanPDFText(content);
+  console.log('=== AFTER CLEAN SAMPLE ===', cleanedContent.slice(0, 200));
   const chunks = chunkRecipes(cleanedContent);
 
   if (chunks.length === 0) {
@@ -215,13 +217,26 @@ export async function sendMessage(
   uid: string,
   userMessage: string
 ): Promise<string> {
+  //  Save user message FIRST
+  db.runSync(
+    'INSERT INTO chat_messages (uid, role, content) VALUES (?, ?, ?)',
+    [uid, 'user', userMessage]
+  );
+  console.log('=== USER MSG SAVED ===');
+
   const contextChunks = await withTimeout(
     retrieveContext(uid, userMessage),
     30000
   );
 
   if (contextChunks.length === 0) {
-    return "I couldn't find that recipe. Try asking about Chilli con Carne, Pad Thai, Omelette, or any other recipe in the book.";
+    const reply = "I couldn't find that recipe. Try asking about Chilli con Carne, Pad Thai, Omelette, or any other recipe in the book.";
+    // Save not found reply too
+    db.runSync(
+      'INSERT INTO chat_messages (uid, role, content) VALUES (?, ?, ?)',
+      [uid, 'assistant', reply]
+    );
+    return reply;
   }
 
   const context = contextChunks.join('\n\n---\n\n');
@@ -254,7 +269,6 @@ Answer:`;
 
     console.log('Gemini response keys:', Object.keys(response));
 
-    // Try multiple response paths
     const text =
       (response as any).text ??
       (response as any).candidates?.[0]?.content?.parts?.[0]?.text ??
@@ -262,7 +276,17 @@ Answer:`;
       '';
 
     console.log('Reply:', text.slice(0, 100));
-    return text || "Sorry, no response generated.";
+
+    const reply = text || "Sorry, no response generated.";
+
+    // ✅ Save assistant reply to DB
+    db.runSync(
+      'INSERT INTO chat_messages (uid, role, content) VALUES (?, ?, ?)',
+      [uid, 'assistant', reply]
+    );
+    console.log('=== ASSISTANT MSG SAVED ===');
+
+    return reply;
   } catch (e) {
     console.log('Gemini error:', String(e));
     throw e;

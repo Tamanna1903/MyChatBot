@@ -40,32 +40,48 @@ export const ChatStyles=(theme:any)=>StyleSheet.create({
     borderTopWidth: 0.5, borderTopColor: '#1a3a1a',
   },
   progressText: { fontSize: 12, color: '#4a8a4a' },
-  suggestionsRow: {
-    flexDirection: 'row', gap: 6,
-    paddingHorizontal: 14, paddingBottom: 8,
-  },
-  suggestionChip: {
-    backgroundColor: theme.bg.secondary,
-    borderWidth: 0.5, borderColor: theme.border,
-    borderRadius: 14, paddingHorizontal: 12, paddingVertical: 6,
-  },
-  suggestionText: { fontSize: 14, color: theme.accent },
+  
+  
   inputRow: {
     flexDirection: 'row', alignItems: 'center', gap: 8,
-    paddingHorizontal: 14, paddingTop: 10, paddingBottom: 28,
+    paddingHorizontal: 16, paddingTop: 20, paddingBottom:30,
     backgroundColor: theme.bg.secondary,
     borderTopWidth: 0.5, borderTopColor: theme.border,
   },
   textInput: {
     flex: 1, backgroundColor: theme.bg.primary,
     borderWidth: 0.5, borderColor: theme.border,
-    borderRadius: 20, paddingHorizontal: 14, paddingVertical: 9,
-    fontSize: 13, color: theme.text.muted,
-    minHeight: 38, maxHeight: 100,
+    borderRadius: 20, paddingHorizontal: 20, paddingVertical: 12,
+    fontSize: 16, color: theme.text.muted,
+    minHeight: 46, maxHeight: 120,
   },
   sendBtn: {
     width: 36, height: 36, borderRadius: 18,
     backgroundColor: theme.blue,
     alignItems: 'center', justifyContent: 'center',
   },
+  suggestionsRow: {
+  maxHeight: 48,
+  paddingVertical: 6,
+},
+suggestionsContainer: {
+  paddingHorizontal: 14,
+  gap: 8,
+  alignItems: 'center',
+  flexDirection: 'row',
+},
+suggestionChip: {
+  backgroundColor: theme.bg.secondary,
+  borderWidth: 0.5,
+  borderColor: theme.border,
+  borderRadius: 20,
+  paddingHorizontal: 14,
+  paddingVertical: 8,
+  // No flex — let chip size to its content
+},
+suggestionText: {
+  fontSize: 12,
+  color: theme.accent,
+  
+},
 })

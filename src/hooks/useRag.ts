@@ -68,7 +68,7 @@ export function useRAG(): UseRAGReturn {
     init();
   }, [uid]);
 
- const send = useCallback(
+const send = useCallback(
   async (text: string) => {
     if (!uid || !text.trim() || sending) return;
 
@@ -85,13 +85,26 @@ export function useRAG(): UseRAGReturn {
     setMessages((prev) => [...prev, optimistic]);
 
     try {
-      await sendMessage(uid, text.trim());
-      // Reload from DB — gets accurate ids, timestamps and both messages
-      setMessages(getChatHistory(uid));
+      const reply = await sendMessage(uid, text.trim());
+      console.log('=== REPLY IN USERAG ===', reply.slice(0, 100));
+
+      // Add assistant message directly to state
+      // instead of reloading from DB
+      const assistantMsg: ChatMessage = {
+        id: Date.now() + 1,
+        role: 'assistant',
+        content: reply,
+        created_at: Math.floor(Date.now() / 1000),
+      };
+
+      // Replace optimistic + add assistant reply
+      setMessages([...getChatHistory(uid)]);
+
     } catch (e) {
       console.log('Send error:', String(e));
       setError(String(e));
-      setMessages(getChatHistory(uid));
+      // Remove optimistic message on failure
+      setMessages((prev) => prev.filter((m) => m.id !== optimistic.id));
     } finally {
       setSending(false);
     }

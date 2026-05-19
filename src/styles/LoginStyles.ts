@@ -1,7 +1,7 @@
 import { StyleSheet } from "react-native";
 
 export const LoginStyles=(theme:any)=>StyleSheet.create({
-container: { flex: 1, backgroundColor: theme.bg.primary },
+container: { flex: 1, backgroundColor: theme.bg.primary,paddingTop:120 },
   top: { alignItems: 'center', paddingTop:40, paddingBottom: 20, gap: 10 },
   avatarRing: {
     width: 64, height: 64, borderRadius: 32,
