@@ -76,7 +76,7 @@ const blocks = normalised.split(/\n(?=\d{1,2}\s*[\.\)]\s[A-Z])/);
     const lines = block.split('\n').filter(l => l.trim().length > 0);
     const dishName = lines[0]
       .replace(/^\d{1,2}\s*[\.\)]\s*/, '')
-      .trim();
+      .trim()?? "Unknown Dish";
 
     // Skip cover/index pages
     if (
@@ -127,11 +127,17 @@ async function embedText(text: string): Promise<number[]> {
 }
 
 function cosineSim(a: number[], b: number[]): number {
+  if(a.length===0 || b.length=== 0 || a.length!=b.length){
+    return 0
+  }
   let dot = 0, normA = 0, normB = 0;
   for (let i = 0; i < a.length; i++) {
     dot += a[i] * b[i];
     normA += a[i] * a[i];
     normB += b[i] * b[i];
+  }
+  if(normA===0 || normB===0){
+    return 0;
   }
   return dot / (Math.sqrt(normA) * Math.sqrt(normB));
 }
@@ -224,6 +230,15 @@ export async function sendMessage(
   );
   console.log('=== USER MSG SAVED ===');
 
+   const recentHistory = db.getAllSync<{ role: string; content: string }>(
+    `SELECT role, content FROM chat_messages 
+     WHERE uid = ? 
+     ORDER BY created_at DESC 
+     LIMIT 7`,
+    [uid]
+  ).reverse()
+  .slice(0, -1);
+
   const contextChunks = await withTimeout(
     retrieveContext(uid, userMessage),
     30000
@@ -251,6 +266,9 @@ When giving a recipe always include:
 
 Recipes from the book:
 ${context}
+
+Previous conversation:
+${recentHistory.map(m => `${m.role}: ${m.content}`).join('\n')}
 
 Question: ${userMessage}
 

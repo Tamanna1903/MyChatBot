@@ -95,7 +95,7 @@ return (
 
     {/* Input row */}
     <View style={styles.inputRow}>
-      <Ionicons name="mic-outline" size={22} color={theme.text.hint} />
+     
       <TextInput
         style={styles.textInput}
         value={input}

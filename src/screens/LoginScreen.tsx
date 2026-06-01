@@ -95,7 +95,7 @@ export default function LoginScreen({navigation}:any){
 
       {/* Social buttons */}
       <View style={styles.socialGrid}>
-        <TouchableOpacity style={styles.btnOutline} onPress={()=>promptAsync()}>
+        <TouchableOpacity style={styles.btnOutline} onPress={()=>promptAsync()} disabled={!request}>
           <Ionicons name="logo-google" size={16} color={theme.text.muted} />
           <Text style={styles.btnOutlineText}>Google</Text>
         </TouchableOpacity>

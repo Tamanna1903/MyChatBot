@@ -9,7 +9,7 @@ import {
 
 const RECIPE_PDF = require('../../assets/ChatRecipes.pdf');
 const RECIPE_TITLE = 'recipes';
-const PDFCO_API_KEY = 'YOUR API KEY'; // paste your key here
+const PDFCO_API_KEY =process.env.EXPO_PUBLIC_PDFCO_KEY ?? ''; // paste your key here
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 

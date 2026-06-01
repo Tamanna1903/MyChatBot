@@ -33,13 +33,16 @@ export default function RegisterScreen({navigation}:any){
 
     return(
         <View style={styles.container}>
-            <Text style={styles.title}>Create Account</Text>
-            <Text style={styles.titleAccent}>Sign up to get started</Text>
-            
-            <View style={styles.avatarRing}>
-                <Ionicons name="person-outline" size={40} color={theme.accent} />
-            </View>
-
+          <View style={styles.top}>
+                <View style={styles.avatarRing}>
+                  <Ionicons name="person-outline" size={28} color={theme.accent} />
+                </View>
+                <Text style={styles.title}>
+                  Sign Up To Get{' '}
+                  <Text style={styles.titleAccent}>Started!</Text>
+                </Text>
+              </View>
+               <View style={styles.body}>
            
         <View>
         <Text style={styles.fieldLabel}>Email</Text>
@@ -101,13 +104,13 @@ export default function RegisterScreen({navigation}:any){
                     </TouchableOpacity>
                     
                 <View style={styles.rowBetween}>
-                    <Text style={styles.signupRow}>Don't have an account? </Text>
+                    <Text style={styles.signupRow}>Have an account? </Text>
                     <TouchableOpacity onPress={() => navigation.navigate('Login' as never)}>
                     <Text style={styles.signupLink}>Login</Text>
                     </TouchableOpacity>
                 </View>
 
-            
+            </View>
         </View>
     )
 }

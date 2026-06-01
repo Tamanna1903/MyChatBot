@@ -57,7 +57,7 @@ function DrawerTabs() {
         drawerItemStyle: {
           borderRadius: 10,
           marginHorizontal: 8,
-          marginVertical: 2,
+          marginVertical: 10,
         },
         drawerLabelStyle: {
           fontSize: 13,
@@ -175,18 +175,18 @@ function CustomDrawerContent(props: any) {
         <TouchableOpacity
         style={[
           drawerStyles.navItem,
-          props.state.index === 1 && drawerStyles.navItemActive,
+          props.state.index === 0 && drawerStyles.navItemActive,
         ]}
         onPress={() => props.navigation.navigate('History')}
       >
         <Ionicons
           name="chatbubble-ellipses-outline"
           size={18}
-          color={props.state.index === 1 ? theme.accent : theme.text.hint}
+          color={props.state.index === 0 ? theme.accent : theme.text.hint}
         />
         <Text style={[
           drawerStyles.navLabel,
-          props.state.index === 1 && drawerStyles.navLabelActive,
+          props.state.index === 0 && drawerStyles.navLabelActive,
         ]}>
           Chat History
         </Text>
