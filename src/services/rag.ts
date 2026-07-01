@@ -66,10 +66,14 @@ function chunkRecipes(text: string): string[] {
   // Match numbered recipe headings — allow optional spaces after number
   // e.g. "1. Chilli con Carne" or "1 . Chilli" or "11 . Carbonara"
   const normalised = text.replace(/  +/g, ' ').replace(/\n{3,}/g, '\n\n');
-const blocks = normalised.split(/\n(?=\d{1,2}\s*[\.\)]\s[A-Z])/);
-
+  console.log('=== NORMALISED SAMPLE ===', normalised.slice(0, 500));
+  
+  // Log all lines that look like recipe numbers
+  const numberLines = normalised.split('\n').filter(l => /^\d{1,2}[\.\)]/.test(l.trim()));
+  console.log('=== NUMBERED LINES FOUND ===', numberLines);
+  
+  const blocks = normalised.split(/\n(?=\d{1,2}\s*[\.\)]\s+[A-Z])/);
   console.log('=== BLOCKS FOUND ===', blocks.length);
-
   for (const block of blocks) {
     if (block.trim().length < 30) continue;
 
@@ -279,7 +283,8 @@ Answer:`;
   try {
     const response = await withTimeout(
       gemini.models.generateContent({
-        model: 'gemini-3-flash-preview',
+        //model: 'gemini-3-flash-preview',
+        model:'gemini-3.5-flash',
         contents: prompt,
       }),
       60000
